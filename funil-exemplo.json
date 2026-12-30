@@ -1,0 +1,11 @@
+[
+  { "id": "N01", "empresa": "Empresa Alfa", "valor": 48000, "etapa": "proposta", "decisor": true, "pediuAvanco": true, "previsao": "2026-03-20", "ultimoContato": "2026-02-24" },
+  { "id": "N02", "empresa": "Empresa Beta", "valor": 95000, "etapa": "proposta", "decisor": false, "pediuAvanco": false, "previsao": "2026-02-10", "ultimoContato": "2026-01-15" },
+  { "id": "N03", "empresa": "Empresa Gama", "valor": 30000, "etapa": "reuniao", "decisor": true, "pediuAvanco": true, "previsao": "", "ultimoContato": "2026-02-27" },
+  { "id": "N04", "empresa": "Empresa Delta", "valor": 620000, "etapa": "reuniao", "decisor": false, "pediuAvanco": false, "previsao": "", "ultimoContato": "2026-02-20" },
+  { "id": "N05", "empresa": "EMPRESA ALFA LTDA", "valor": 48000, "etapa": "reuniao", "decisor": false, "pediuAvanco": false, "previsao": "", "ultimoContato": "2026-02-01" },
+  { "id": "N06", "empresa": "Empresa Épsilon", "valor": 0, "etapa": "contato", "decisor": false, "pediuAvanco": true, "previsao": "", "ultimoContato": "2026-02-28" },
+  { "id": "N07", "empresa": "Empresa Zeta", "valor": 72000, "etapa": "negociacao", "decisor": true, "pediuAvanco": false, "previsao": "2026-03-12", "ultimoContato": "2026-02-12" },
+  { "id": "N08", "empresa": "Empresa Eta", "valor": 26000, "etapa": "contato", "decisor": false, "pediuAvanco": false, "previsao": "", "ultimoContato": "2026-02-26" },
+  { "id": "N09", "empresa": "Empresa Teta", "valor": 54000, "etapa": "proposta", "decisor": false, "pediuAvanco": true, "previsao": "2026-03-30", "ultimoContato": "2026-02-13" }
+]

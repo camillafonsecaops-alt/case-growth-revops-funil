@@ -1,0 +1,8 @@
+{
+  "name": "case-growth-revops-funil",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Radar semanal do funil: quanto é confiável, onde agir e o resumo em cinco linhas",
+  "engines": { "node": ">=20" },
+  "scripts": { "relatorio": "node relatorio.js", "test": "node --test radar.test.js" }
+}

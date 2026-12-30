@@ -1,39 +1,80 @@
-# Case de Growth e RevOps: leitura de um funil comercial B2B
+# Radar do funil: quanto é confiável, onde agir e o que dizer ao Head Comercial
 
-Case ao vivo de processo seletivo, com tela compartilhada e uso de IA liberado (Claude).
+> Nasceu de um case ao vivo de processo seletivo, com tela compartilhada e IA liberada (Claude). A base, os nomes e os valores originais pertencem à empresa e não estão aqui. **O radar em código foi construído depois, com dados fictícios.**
 
-A base, os nomes dos clientes e os valores não estão neste repositório, porque pertencem à empresa.
+## Em um minuto
 
-## O que o trabalho cobriu
-1. **Qualidade dos dados:** valores fora do padrão, possíveis duplicidades e etapas incoerentes, antes de concluir qualquer coisa.
-2. **Priorização:** três oportunidades para agir primeiro, pelo sinal recente do cliente e pelo tempo sem contato.
-3. **Resumo para o Head Comercial:** até 5 linhas com tamanho do funil, oportunidades, problema de acompanhamento e risco.
-4. **Proposta de automação:** radar semanal do funil.
+O funil de exemplo mostra **R$ 993 mil**. Depois da conferência, **R$ 325 mil são confiáveis.** O resto está em um valor fora do padrão, uma empresa repetida e um negócio sem valor.
 
-## Radar semanal do funil (proposta, não construída)
-- **O que faz:** lê o funil no CRM e, toda segunda, envia a situação, as oportunidades, os riscos e os dados a confirmar.
-- **Quem usa:** o Head Comercial, para decidir onde o time deve agir.
-- **Próximo passo:** a IA lê e-mails, agenda e transcrições e sugere atualizações ao executivo, que aprova antes de o CRM mudar.
-- **Cuidados:** nada vai ao CRM ou ao cliente sem aprovação, e dados sensíveis ficam de fora.
+Quem ordena por tamanho começaria a semana pelo maior negócio, que é justamente o que precisa ser confirmado.
 
-## Critérios de prioridade usados
-Sinal explícito de avanço, acesso a quem decide, data combinada e dias sem contato.
+![Funil por negócio](imagens/funil.svg)
 
-## Fluxo da automação
+## O que o Head recebe toda segunda
+
+> Funil: R$ 993.000 registrados, R$ 325.000 confiáveis. 3 negócios precisam de confirmação antes de entrar na previsão.
+> Agir primeiro: Empresa Alfa (R$ 48.000, 6 dias sem contato); Empresa Zeta (R$ 72.000, 18 dias sem contato); Empresa Teta (R$ 54.000, 17 dias sem contato).
+> Por que Empresa Alfa: pediu proposta, contrato ou próxima reunião e decisor na conversa e data combinada nos próximos 30 dias e contato nos últimos 7 dias.
+> Acompanhamento: 3 negócios sem contato há mais de 14 dias, somando R$ 221.000.
+> Risco: 3 negócios com data vencida ou proposta sem decisor.
+
+Cinco linhas, gerado pelo código. Se ele quiser saber mais, abre o CRM.
+
+## Como a prioridade é calculada
+
+**Valor × força dos sinais × urgência.**
+
+| Sinal | Pontos |
+|---|---|
+| Pediu proposta, contrato ou próxima reunião | 35 |
+| Decisor na conversa | 25 |
+| Data combinada nos próximos 30 dias | 20 |
+| Contato nos últimos 7 dias | 20 |
+
+- **Não uso a etapa do funil.** A etapa diz o que o vendedor moveu. O sinal diz o que o cliente fez.
+- **A urgência cresce com o silêncio até 21 dias e depois cai.** Antes disso, um contato salva. Depois, é reativação, com outra abordagem.
+- **Os pontos são hipótese inicial.** Depois de um trimestre, comparo com o que fechou e ajusto.
+
+## Onde a IA entra e onde não entra
+
 ```mermaid
 flowchart LR
-  C[(CRM)] --> L[Leitura do funil]
-  M[E-mails, agenda e transcrições] -.depois.-> IA[IA sugere atualização]
-  IA -.-> A[Executivo revisa e aprova] -.-> C
-  L --> R[Regras: parado, sem decisor, sem próximo passo]
-  R --> S[Resumo semanal ao Head]
+  C[(CRM)] --> Q[Conferir dados]
+  Q --> R[Regras: risco e prioridade]
+  R --> S[Cinco linhas calculadas]
+  S --> IA[IA melhora a redação]
+  IA --> T{Todo número existe no cálculo?}
+  T -- Sim --> H[Head Comercial]
+  T -- Não --> S
 ```
 
-## Opções de implementação
-| Opção | Como | Quando faz sentido |
-|---|---|---|
-| Nativa do CRM | Workflows, propriedades e e-mail agendado | Regras simples e dados já no CRM |
-| Orquestrador (n8n ou Make) e LLM | Coleta, aplica regras e redige o resumo | Várias fontes e texto livre |
-| Agente com leitura de interações | Sugere campos e follow-ups com a fonte | Depois de o processo básico estar em uso |
+O cálculo é regra. A IA só redige, e uma trava recusa o texto se aparecer qualquer número que não foi calculado. Sem IA, o resumo sai do mesmo jeito. É assim que um modelo fora do ar não vira segunda-feira sem radar.
 
-Em todas, o cálculo de risco fica em regra, a IA redige e sugere, e uma pessoa aprova o que altera o CRM.
+Próxima etapa, depois de o radar virar hábito: a IA lê e-mail, agenda e transcrição e **sugere** atualização de campo. O executivo aprova antes de o CRM mudar.
+
+## Opções de implementação
+
+| Opção | Quando faz sentido | Limite |
+|---|---|---|
+| Nativa do CRM | Dados já no CRM e regra simples | Repetição e texto livre |
+| n8n ou Make com modelo de linguagem | Mais de uma fonte e resumo escrito | Precisa de dono técnico |
+| Agente que lê interações | Processo básico já em uso | Sem processo, automatiza a bagunça |
+
+## O que foi feito no case ao vivo
+
+Qualidade dos dados, três oportunidades para agir primeiro, resumo de até cinco linhas para o Head Comercial e proposta do radar semanal.
+
+## Executar
+
+```bash
+npm run relatorio   # resumo, achados, prioridade e gráfico
+npm test            # 6 testes
+```
+
+Node.js 20 ou mais novo, sem dependências.
+
+## Limites
+
+- Nove negócios fictícios, para dar para conferir na mão.
+- "Pode repetir" é suspeita, não conclusão. Matriz e filial têm nome parecido.
+- A chamada ao modelo e o envio não estão no código. A trava de números está.
