@@ -1,10 +1,12 @@
-# Radar do funil: quanto é confiável, onde agir e o que dizer ao Head Comercial
+# Radar do funil: o que conferir, onde agir e o que dizer ao Head Comercial
 
 > Nasceu de um case ao vivo de processo seletivo, com tela compartilhada e IA liberada (Claude). A base, os nomes e os valores originais pertencem à empresa e não estão aqui. **O radar em código foi construído depois, com dados fictícios.**
 
 ## Em um minuto
 
-O funil de exemplo mostra **R$ 993 mil**. Depois da conferência, **R$ 325 mil são confiáveis.** O resto está em um valor fora do padrão, uma empresa repetida e um negócio sem valor.
+O funil de exemplo mostra **R$ 993 mil**. Depois da conferência, **R$ 325 mil não têm pendência de cadastro.** O resto está em um valor fora do padrão e em uma empresa que parece repetida. Um terceiro negócio está sem valor preenchido.
+
+"Sem pendência" não é previsão de venda. Nesse grupo ainda há um negócio de R$ 95 mil com data vencida e sem decisor, que aparece na linha de risco.
 
 Quem ordena por tamanho começaria a semana pelo maior negócio, que é justamente o que precisa ser confirmado.
 
@@ -12,7 +14,7 @@ Quem ordena por tamanho começaria a semana pelo maior negócio, que é justamen
 
 ## O que o Head recebe toda segunda
 
-> Funil: R$ 993.000 registrados, R$ 325.000 confiáveis. 3 negócios precisam de confirmação antes de entrar na previsão.
+> Funil: R$ 993.000 registrados, R$ 325.000 sem pendência de cadastro. 3 negócios precisam de confirmação antes de entrar na previsão.
 > Agir primeiro: Empresa Alfa (R$ 48.000, 6 dias sem contato); Empresa Zeta (R$ 72.000, 18 dias sem contato); Empresa Teta (R$ 54.000, 17 dias sem contato).
 > Por que Empresa Alfa: pediu proposta, contrato ou próxima reunião e decisor na conversa e data combinada nos próximos 30 dias e contato nos últimos 7 dias.
 > Acompanhamento: 3 negócios sem contato há mais de 14 dias, somando R$ 221.000.
@@ -68,7 +70,7 @@ Qualidade dos dados, três oportunidades para agir primeiro, resumo de até cinc
 
 ```bash
 npm run relatorio   # resumo, achados, prioridade e gráfico
-npm test            # 6 testes
+npm test            # 7 testes
 ```
 
 Node.js 20 ou mais novo, sem dependências.

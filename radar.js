@@ -7,14 +7,15 @@ const dias = (d, hoje) => Math.floor((new Date(hoje) - new Date(d)) / DIA);
 function conferirDados(negocios, hoje) {
   const achados = [];
   const vistos = new Map();
-  const valores = negocios.map((n) => n.valor).filter((v) => v > 0);
-  const media = valores.reduce((s, v) => s + v, 0) / valores.length;
+  const comValor = negocios.filter((n) => n.valor > 0);
+  // Média dos outros: incluir o próprio negócio na conta esconderia justamente o valor fora do padrão.
+  const mediaDosOutros = (n) => comValor.filter((x) => x !== n).reduce((s, x) => s + x.valor, 0) / Math.max(1, comValor.length - 1);
   for (const n of negocios) {
     const chave = n.empresa.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\b(ltda|sa|me)\b|[^a-z0-9]/g, '');
     if (vistos.has(chave)) achados.push({ id: n.id, problema: `pode repetir ${vistos.get(chave)}` });
     else vistos.set(chave, n.id);
     if (!(n.valor > 0)) achados.push({ id: n.id, problema: 'sem valor' });
-    else if (n.valor > media * 4) achados.push({ id: n.id, problema: 'valor muito acima da média: confirmar' });
+    else if (comValor.length > 1 && n.valor > mediaDosOutros(n) * 4) achados.push({ id: n.id, problema: 'valor muito acima da média: confirmar' });
     if (n.previsao && new Date(n.previsao) < new Date(hoje)) achados.push({ id: n.id, problema: 'data prevista já passou' });
     if (n.etapa === 'proposta' && !n.decisor) achados.push({ id: n.id, problema: 'proposta sem decisor identificado' });
   }
@@ -56,7 +57,7 @@ function resumoSemanal(negocios, hoje) {
 function emCincoLinhas(r) {
   const reais = (v) => `R$ ${v.toLocaleString('pt-BR')}`;
   return [
-    `Funil: ${reais(r.total)} registrados, ${reais(r.confiavel)} confiáveis. ${r.aConfirmar} negócios precisam de confirmação antes de entrar na previsão.`,
+    `Funil: ${reais(r.total)} registrados, ${reais(r.confiavel)} sem pendência de cadastro. ${r.aConfirmar} negócios precisam de confirmação antes de entrar na previsão.`,
     `Agir primeiro: ${r.agir.map((a) => `${a.empresa} (${reais(a.valor)}, ${a.parado} dias sem contato)`).join('; ')}.`,
     `Por que ${r.agir[0].empresa}: ${r.agir[0].porque.join(' e ')}.`,
     `Acompanhamento: ${r.parado.negocios} negócios sem contato há mais de 14 dias, somando ${reais(r.parado.valor)}.`,
